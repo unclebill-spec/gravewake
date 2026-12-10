@@ -3842,6 +3842,18 @@ export function southRingY(py: number, y: number, vh: number, mapH: number): num
 }
 
 /**
+ * gw-gatefix-1209: the north mirror of the south ease. The camera stops at the map's top edge, so a hero standing on the
+ * first row inside the north fence (the gate road, x 27-28) has the top of the sprite above the view on a short phone
+ * view (915x412: the head is cut). On a short town view only, let the camera run past the top edge just far enough that
+ * the feet stay HERO_TOP px below the top edge (the same margin the south ease keeps), so the whole sprite shows with the
+ * picture-only ring above the fence. Zero everywhere the hero is further in. Camera only: nothing moves or collides.
+ */
+export function northRingY(py: number, y: number, vh: number, mapH: number): number {
+  if (vh > SOUTH_RING_VH || mapH <= vh) return y;
+  return Math.min(y, py - HERO_TOP);
+}
+
+/**
  * playtest1e [OWNER-APPROVED 2026-10-02: playtest1e no void] (Bill: "remove the black void past map edges"): the camera
  * follows the hero but stops at the map's edge, so a map wider than the view never shows past it; a map narrower than
  * the view (the camp, a room, the town on a wide screen) sits centred and the border pass paints past its edge. The tap
@@ -3863,6 +3875,7 @@ export function cameraFor(g: Pick<Game, "px" | "py" | "w" | "h"> & { camFocus?: 
     if (g.mapId === "town" && g.h * TILE > vh) {
       y = Math.max(0, townLift(g.px, g.py, y, vh));
       y = southRingY(g.py, y, vh, g.h * TILE);
+      y = northRingY(g.py, y, vh, g.h * TILE);
     }
     return { x: axis(g.px, viewW / zoom, g.w * TILE), y };
   }

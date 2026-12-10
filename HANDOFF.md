@@ -229,6 +229,12 @@ main fast-forwarded 09ed11e -> 9395f51 (Rule 19 PASS w/ notes, /workspace/qa-rep
 ## Rollback gw-d (live main 4376557, gh-pages 4cac265, Oct 31 00:37 ET)
 `cd /workspace/gravewake/gh-repo && git fetch origin && git worktree add /tmp/gw-rb origin/main && cd /tmp/gw-rb && git revert --no-edit 692a2cf..4376557 && git push origin HEAD:main`, then publish-game.sh gravewake. Tags gravewake-rollback-20261031-692a2cf, gravewake-rollback-20261031-ghpages-042d8d5.
 
+## RESUME HERE (2026-12-09 ~11 PM ET, gw-gatefix-1209, Master Builder; local branch, NOT merged, NOT published)
+Branch gw-gatefix-1209 off live main 594029f (worktree /workspace/games/gw-gatefix-1209). Waiting on Game Director's scoped test. The only open Gravewake item (gw-left-1117 leftovers 1-5 are live; item 6 was dropped).
+- Fix: on a short phone town view (vh <= 120 game px: 915x412, 844x390) the hero's head was cut off on the first row inside the north gate (x 27-28, y 1): the camera stopped at the map's top edge. `northRingY()` in src/game/draw.ts (mirror of `southRingY`, same HERO_TOP 36) lets the camera run just past the top edge, only as far as it takes to keep the feet 36 px below the top edge; the picture-only ring shows above the fence. Zero shift once the hero is about 2 rows in. Camera only: no movement, collision, combat, damage/HP, audio or save change.
+- Checks: new scripts/northring.test.mjs (2); old vs new `cameraFor` over 11,952 positions/viewports: 84 differ, all town + short view + py < 36, none elsewhere (desktop 1280x720 and 960x540 unchanged); tsc 0; npm test 206 / 200 pass / 0 fail / 6 skip; check:game 1140 passed; lint 0 errors (16 warnings, same as 594029f); build OK.
+- Shots (/workspace/gw-shots/): phone before gatefix-1209-before-phone-north.png (head cut) vs after gatefix-1209-phone-north.png; desk before/after gatefix-1209-{before-,}desk-north.png (identical). Repro: `python3 qa/gatefix1209/shots.py <vite url>?qa [--tag before]`.
+
 ## RESUME HERE (2026-11-17 17:10 ET, gw-left-1117, Master Builder; pushed, NOT merged, NOT published)
 Branch gw-left-1117 off main 66d77f2: Will's Gravewake leftovers 1-5 (Nov 17; item 6 Play Store art dropped). Waiting on GD's Rule 19 test, then merge + publish (~9 PM ET).
 - Item 1 (dc01361): the 11 planted faults the polish sweep missed are now caught (check-side only, `faults1117` block in scripts/gravewake-check.mjs; list + verifier in qa/faults1117/, before.log 11 MISSED, after.log 11 CAUGHT, controls 2005/2008 still pass).

@@ -2,6 +2,10 @@
 
 All dates are America/New_York. The newest entries come first. Each entry matches a source zip (`Gravewake-<tag>.zip`) and a commit.
 
+## gw-gatefix-1209 (2026-12-09)
+- Phone: the hero's head is no longer cut off at the north gate on short views (915x412, 844x390). Camera only; desktop and everywhere else unchanged.
+- Not published.
+
 ## gw-followup-1026 (2026-10-26)
 - Summer nights in town are darker too, matching the vale (about 41% near-black on Phone, was about 12%), with the same soft dither. Other seasons unchanged.
 - Bestiary: tapping the Mimic tile at the bottom scrolls its notes into view.
